@@ -8,7 +8,7 @@ const BASE_API_URL = "https://portal-database-seven.vercel.app/student";
 const STUDENT_LIST_URL = `${BASE_API_URL}`;
 // API endpoints for PUT/PATCH (MOCKING THESE ENDPOINTS)
 const STUDENT_INFO_URL = (id) => `${BASE_API_URL}/${id}`;
-const REMARKS_URL = (id) => `${BASE_API_URL}/${id}`;
+const REMARKS_URL = (id) =>  `https://portal-database-seven.vercel.app/student/push/${id}/object`
 // MOCK URL for Photo Upload (REPLACE WITH YOUR ACTUAL ENDPOINT)
 // IMPORTANT: This should be your dedicated photo upload endpoint.
 const PHOTO_UPLOAD_URL = (id) => `https://portal-database-seven.vercel.app/student/${id}`; 
