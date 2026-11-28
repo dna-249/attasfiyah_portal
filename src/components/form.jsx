@@ -26,7 +26,7 @@ const INITIAL_FORM_DATA = {
     studentName: "",
     class: "",
     term: "",
-    session: "ACADEMIC YEAR 2025/2026",
+    session: "2026",
     admissionNo: "", // Updated admissionNo (used as ID for the API)
     sex: "",
     payment: "",
@@ -511,15 +511,15 @@ const navigate = useNavigate()
         setIsPostingRemarks(true);
         setNotification(null);
 
-        const payload = {
-            headRemark: formData.headRemark,
-            classTeacherRemark: formData.classTeacherRemark,
-        };
+     
 
         try {
             const response = await axios.put(
                 REMARKS_URL(formData.id),
-                payload,
+               {
+            headRemark: formData.headRemark,
+            classTeacherRemark: formData.classTeacherRemark,
+        },
                 { headers: { 'Content-Type': 'application/json' } }
             );
 
