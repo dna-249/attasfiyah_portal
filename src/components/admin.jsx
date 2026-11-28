@@ -38,7 +38,7 @@ const AdminDashboard = () => {
 
     // --- 2. Filter Students ---
     const filteredStudents = students.filter(student => 
-        student.studentName?.toLowerCase().includes(filterText.toLowerCase())
+        student.studentName?.toLowerCase().includes(filterText?.toLowerCase())
     );
 
     // Auto-select the first student in the filtered list if the current selection is filtered out
@@ -264,7 +264,7 @@ const AdminDashboard = () => {
                                 {filteredStudents.map(student => (
                                     <option key={student._id} value={student._id}>
                                         {student.studentName}
-                                    </option>
+                        </option>
                                 ))}
                             </select>
                         </div>

@@ -706,9 +706,9 @@ const navigate = useNavigate()
         
         // 1. Apply Search Query Filter
         if (searchQuery) {
-            const query = searchQuery.toLowerCase();
+            const query = searchQuery?.toLowerCase();
             filteredList = filteredList.filter(student =>
-                student.name.toLowerCase().includes(query) || student.id.toLowerCase().includes(query)
+                student.name?.toLowerCase().includes(query) || student.id?.toLowerCase().includes(query)
             );
         }
 
@@ -716,7 +716,7 @@ const navigate = useNavigate()
         if (classFilter) {
             // Case-insensitive filtering on the class field
             filteredList = filteredList.filter(student =>
-                student.class && student.class.toLowerCase() === classFilter.toLowerCase()
+                student.class && student.class?.toLowerCase() === classFilter?.toLowerCase()
             );
         }
 
@@ -828,7 +828,6 @@ const navigate = useNavigate()
             </div>
         );
     };
-
     // --------------------------------------------------------------------------------
     // --- MAIN RENDER ---
     // --------------------------------------------------------------------------------
