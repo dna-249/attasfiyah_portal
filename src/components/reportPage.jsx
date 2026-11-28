@@ -139,7 +139,7 @@ const ReportPage = () => {
             term: data?.term, session: data?.session, admissionNo: data?.admissionNo,
             age: data?.age, sex: data?.sex, house: data?.house, noInClass: data?.noInClass,
             classHighest: data?.classHighest, classLowest: data?.classLowest, classPos: data?.classPos,
-            headRemark: data?.headRemark, classTeacherRemark: data?.classTeacherRemark,
+            headRemark: acad?.headRemark, classTeacherRemark: acad?.classTeacherRemark,
             
             subjects: [
                 { name: "QUR'AN", CA1: acad?.QURAN?.[0]?.CA1, CA2: acad?.QURAN?.[0]?.CA2, Ass: acad?.QURAN?.[0]?.Ass, Exam: acad?.QURAN?.[0]?.Exam, Position: acad?.QURAN?.[0]?.Position || "N/A" },
