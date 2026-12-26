@@ -171,84 +171,29 @@ const WeeklyReportView = () => {
 
   // --- MANAGEMENT DATA EXTRACTOR ---
   const managementFunc = () => {
-  const daysList = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+    const newScoreVal = getItemValue(currentTermData?.newScore, increase, 'newScore');
+    const preScoreVal = getItemValue(currentTermData?.preScore, increase, 'preScore');
 
-  const summarizeLogs = (termData) => {
-    const logs = daysList
-      .map(d => termData?.[d]?.[increase])
-      .filter(log => log && typeof log === 'object' && (log.hifz || log.chapter || log.fromV));
-
-    if (logs.length === 0) {
-      return { starting: '--', stopping: '--', score: '--', grade: '--', remark: '--' };
-    }
-
-    const first = logs[0];
-    const last = logs[logs.length - 1];
-
-    const starting = first.chapter
-      ? `${first.chapter} (v.${first.fromV || '1'})`
-      : (first.fromV || '--');
-
-    const stopping = last.chapter
-      ? `${last.chapter} (v.${last.toV || 'end'})`
-      : (last.toV || '--');
-
-    const totalSum = logs.reduce((acc, log) => {
-      const { total } = totalScore(log.hifz, log.hifzError, log.tajweed, log.tajError);
-      return acc + (parseFloat(total) || 0);
-    }, 0);
-
-    const scoreVal = Math.round(totalSum / logs.length);
-    const { Grade, Remark } = getGradeAndRemark(scoreVal);
+    const nScore = getGradeAndRemark(newScoreVal);
+    const pScore = getGradeAndRemark(preScoreVal);
 
     return {
-      starting,
-      stopping,
-      score: String(scoreVal),
-      grade: Grade ?? '--',
-      remark: Remark ?? '--'
+      newHifz: {
+        starting: getItemValue(currentTermData?.newStarting, increase, 'newStarting'),
+        stopping: getItemValue(currentTermData?.newStopping, increase, 'newStopping'),
+        score: newScoreVal,
+        grade: nScore.Grade,
+        remark: nScore.Remark
+      },
+      prevHifz: {
+        starting: getItemValue(currentTermData?.prevStarting, increase, 'prevStarting'),
+        stopping: getItemValue(currentTermData?.preStopping, increase, 'preStopping'),
+        score: preScoreVal,
+        grade: pScore.Grade,
+        remark: pScore.Remark
+      }
     };
   };
-
-  const newHifz = summarizeLogs(currentTermData);
-
-  // Use whichever previous source exists: a parallel term/bucket, or your pre* overrides
-  const prevSource =
-    typeof prevTermData !== 'undefined'
-      ? prevTermData
-      : (currentTermData?.prev ?? currentTermData?.pre);
-
-  let prevHifz = prevSource ? summarizeLogs(prevSource) : {
-    starting: '--',
-    stopping: '--',
-    score: '--',
-    grade: '--',
-    remark: '--'
-  };
-
-  // Optional fallback if previous values are stored as preScore / prevStarting / preStopping
-  const preScoreRaw = currentTermData?.preScore?.[increase]?.preScore ?? currentTermData?.preScore?.[increase];
-  const preStartRaw = currentTermData?.prevStarting?.[increase]?.prevStarting ?? currentTermData?.prevStarting?.[increase];
-  const preStopRaw = currentTermData?.preStopping?.[increase]?.preStopping ?? currentTermData?.preStopping?.[increase];
-
-  if (prevHifz.score === '--' && preScoreRaw !== undefined && preScoreRaw !== '') {
-    const scoreNum = Number(preScoreRaw);
-    const pScore = Number.isFinite(scoreNum) ? getGradeAndRemark(scoreNum) : { Grade: '--', Remark: '--' };
-    prevHifz = {
-      starting: preStartRaw || prevHifz.starting,
-      stopping: preStopRaw || prevHifz.stopping,
-      score: Number.isFinite(scoreNum) ? String(scoreNum) : '--',
-      grade: pScore.Grade ?? '--',
-      remark: pScore.Remark ?? '--'
-    };
-  }
-
-  return {
-    hodComment: currentTermData?.hodComment?.[increase]?.hodComment || '',
-    newHifz,
-    prevHifz
-  };
-};
 
   // --- SUBMIT HANDLER ---
   const submitToBackend = async (section) => {
