@@ -143,75 +143,81 @@ const Edit = () => {
 
   const managementFunc = () => {
   const daysList = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
-  const weekLogs = daysList
-    .map(d => currentTermData?.[d]?.[increase])
-    .filter(log => log && typeof log === 'object');
 
-  const newHifzLogs = weekLogs.filter(log => log.hifz || log.chapter || log.fromV);
-  let newStarting = '--', newStopping = '--', newScoreVal = 0;
+  const summarizeLogs = (termData) => {
+    const logs = daysList
+      .map(d => termData?.[d]?.[increase])
+      .filter(log => log && typeof log === 'object' && (log.hifz || log.chapter || log.fromV));
 
-  if (newHifzLogs.length > 0) {
-    const first = newHifzLogs[0];
-    const last = newHifzLogs[newHifzLogs.length - 1];
-    newStarting = first.chapter ? `${first.chapter} (v.${first.fromV || '1'})` : (first.fromV || '--');
-    newStopping = last.chapter ? `${last.chapter} (v.${last.toV || 'end'})` : (last.toV || '--');
+    if (logs.length === 0) {
+      return { starting: '--', stopping: '--', score: '--', grade: '--', remark: '--' };
+    }
 
-    const totalHifz = newHifzLogs.reduce((acc, log) => {
+    const first = logs[0];
+    const last = logs[logs.length - 1];
+
+    const starting = first.chapter
+      ? `${first.chapter} (v.${first.fromV || '1'})`
+      : (first.fromV || '--');
+
+    const stopping = last.chapter
+      ? `${last.chapter} (v.${last.toV || 'end'})`
+      : (last.toV || '--');
+
+    const totalSum = logs.reduce((acc, log) => {
       const { total } = totalScore(log.hifz, log.hifzError, log.tajweed, log.tajError);
       return acc + (parseFloat(total) || 0);
     }, 0);
-    newScoreVal = Math.round(totalHifz / newHifzLogs.length);
-  }
 
-  // Helper to read either a primitive or an object with one of several possible keys
-  const extractField = (bucket, keys) => {
-    const raw = bucket?.[increase];
-    if (raw == null) return '';
-    if (typeof raw === 'object') {
-      for (const k of keys) {
-        if (raw[k] !== undefined && raw[k] !== null && raw[k] !== '') {
-          return String(raw[k]).trim();
-        }
-      }
-      return '';
-    }
-    return String(raw).trim();
+    const scoreVal = Math.round(totalSum / logs.length);
+    const { Grade, Remark } = getGradeAndRemark(scoreVal);
+
+    return {
+      starting,
+      stopping,
+      score: String(scoreVal),
+      grade: Grade ?? '--',
+      remark: Remark ?? '--'
+    };
   };
 
-  const preScoreRaw = extractField(currentTermData?.preScore, ['preScore', 'prevScore', 'score']);
-  const preStartingRaw = extractField(currentTermData?.prevStarting, ['prevStarting', 'preStarting', 'starting']);
-  const preStoppingRaw = extractField(
-    currentTermData?.preStopping ?? currentTermData?.prevStopping,
-    ['preStopping', 'prevStopping', 'stopping']
-  );
+  const newHifz = summarizeLogs(currentTermData);
 
-  const hasPreScore = preScoreRaw !== '' && !Number.isNaN(Number(preScoreRaw));
-  const preScoreNum = hasPreScore ? Number(preScoreRaw) : null;
+  // Use whichever previous source exists: a parallel term/bucket, or your pre* overrides
+  const prevSource =
+    typeof prevTermData !== 'undefined'
+      ? prevTermData
+      : (currentTermData?.prev ?? currentTermData?.pre);
 
-  const nScore = newHifzLogs.length > 0
-    ? getGradeAndRemark(newScoreVal)
-    : { Grade: '--', Remark: '--' };
+  let prevHifz = prevSource ? summarizeLogs(prevSource) : {
+    starting: '--',
+    stopping: '--',
+    score: '--',
+    grade: '--',
+    remark: '--'
+  };
 
-  const pScore = hasPreScore
-    ? getGradeAndRemark(preScoreNum)
-    : { Grade: '--', Remark: '--' };
+  // Optional fallback if previous values are stored as preScore / prevStarting / preStopping
+  const preScoreRaw = currentTermData?.preScore?.[increase]?.preScore ?? currentTermData?.preScore?.[increase];
+  const preStartRaw = currentTermData?.prevStarting?.[increase]?.prevStarting ?? currentTermData?.prevStarting?.[increase];
+  const preStopRaw = currentTermData?.preStopping?.[increase]?.preStopping ?? currentTermData?.preStopping?.[increase];
+
+  if (prevHifz.score === '--' && preScoreRaw !== undefined && preScoreRaw !== '') {
+    const scoreNum = Number(preScoreRaw);
+    const pScore = Number.isFinite(scoreNum) ? getGradeAndRemark(scoreNum) : { Grade: '--', Remark: '--' };
+    prevHifz = {
+      starting: preStartRaw || prevHifz.starting,
+      stopping: preStopRaw || prevHifz.stopping,
+      score: Number.isFinite(scoreNum) ? String(scoreNum) : '--',
+      grade: pScore.Grade ?? '--',
+      remark: pScore.Remark ?? '--'
+    };
+  }
 
   return {
     hodComment: currentTermData?.hodComment?.[increase]?.hodComment || '',
-    newHifz: {
-      starting: newStarting,
-      stopping: newStopping,
-      score: newHifzLogs.length > 0 ? String(newScoreVal) : '--',
-      grade: nScore.Grade ?? '--',
-      remark: nScore.Remark ?? '--'
-    },
-    prevHifz: {
-      starting: preStartingRaw || '--',
-      stopping: preStoppingRaw || '--',
-      score: hasPreScore ? String(preScoreNum) : '--',
-      grade: pScore.Grade ?? '--',
-      remark: pScore.Remark ?? '--'
-    }
+    newHifz,
+    prevHifz
   };
 };
 
