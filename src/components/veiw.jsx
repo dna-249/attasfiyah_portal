@@ -301,7 +301,7 @@ const WeeklyReportView = () => {
         </h1>
 
         <div className="flex justify-between mb-4 font-bold text-[12px]">
-          <div>
+          <div className="font-bold text-center">
             Week{' '}
             <input
               className={underlineInput}
@@ -318,7 +318,7 @@ const WeeklyReportView = () => {
           <div className="cursor-pointer hover:text-blue-600 pr-12" onClick={move}>
             <FaArrowAltCircleRight size={18} />
           </div>
-          <div>
+          <div className="font-bold text-center">
             Term{' '}
             <input
               className={underlineInput}
@@ -383,7 +383,7 @@ const WeeklyReportView = () => {
         </table>
 
         <div className="grid grid-cols-2 gap-y-4 mb-4">
-          <div className="col-span-2">
+          <div className="col-span-2 font-bold text-center">
             Teacher's Comments:{' '}
             <input
               className="w-3/4 border-b border-black outline-none"
@@ -397,7 +397,7 @@ const WeeklyReportView = () => {
             />{' '}
             ملاحظات المعلم
           </div>
-          <div>
+          <div className="font-bold text-center">
             Signature:{' '}
             <input
               className={underlineInput}
@@ -411,7 +411,7 @@ const WeeklyReportView = () => {
             />{' '}
             التوقيع
           </div>
-          <div className="text-right">
+          <div className="font-bold text-center">
             Teacher's Name:{' '}
             <input
               className={underlineInput}
@@ -473,7 +473,7 @@ const WeeklyReportView = () => {
           </tbody>
         </table>
 
-        <div className="mb-4 font-bold">
+        <div className="mb-4 font-bold text-center">
           Qur'an HOD's Comment:{' '}
           <input
             className="w-3/4 border-b border-black outline-none font-normal"
@@ -507,7 +507,7 @@ const WeeklyReportView = () => {
           the school report and Allah is my witness.
         </p>
         <div className="space-y-4 mb-4">
-          <div className="font-bold">
+          <div className="font-bold text-center">
             Parent/Guardian's Comment:{' '}
             <input
               className="w-2/3 border-b border-black outline-none font-normal"
@@ -518,7 +518,7 @@ const WeeklyReportView = () => {
               onChange={(e) => setParentData({ ...parentData, comment: e.target.value })}
             />
           </div>
-          <div className="font-bold">
+          <div className="font-bold text-center">
             Sign/Date:{' '}
             <input
               className={underlineInput}

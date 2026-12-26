@@ -315,11 +315,11 @@ const Edit = () => {
         <h1 className="text-2xl font-bold text-center text-blue-900 mb-4 tracking-tighter">TEACHER'S WEEKLY REPORT ({activeYear} - {activeTerm.toUpperCase()})</h1>
         
         <div className="flex justify-between mb-4 font-bold text-[12px]">
-          <div>Week <input className={underlineInput} value={teacherComments.week || currentTermData?.weeks?.[increase]?.weeks || ''} onChange={e => setTeacherComments({...teacherComments, week: e.target.value})} /> الأسبوع</div>
+          <div className="font-bold text-center">Week <input className={underlineInput} value={teacherComments.week || currentTermData?.weeks?.[increase]?.weeks || ''} onChange={e => setTeacherComments({...teacherComments, week: e.target.value})} /> الأسبوع</div>
           <div style={{ paddingRight:"50px"}} className="cursor-pointer" onClick={()=>back()}><FaArrowAltCircleLeft/></div>
             <div  style={{ paddingLeft:"-20px"}}>{increase}</div>
           <div style={{ paddingRight:"50px"}} className="cursor-pointer" onClick={()=>move()}><FaArrowAltCircleRight/></div>
-          <div>Term <input className={underlineInput} value={teacherComments.term || currentTermData?.terms?.[increase]?.terms || ''} onChange={e => setTeacherComments({...teacherComments, term: e.target.value})} /> الفترة</div>
+          <div className="font-bold text-center">Term <input className={underlineInput} value={teacherComments.term || currentTermData?.terms?.[increase]?.terms || ''} onChange={e => setTeacherComments({...teacherComments, term: e.target.value})} /> الفترة</div>
         </div>
 
         <table className="w-full border-collapse border border-black mb-4">
@@ -373,9 +373,9 @@ const Edit = () => {
         </table>
 
         <div className="grid grid-cols-2 gap-y-4 mb-4">
-          <div className="col-span-2">Teacher's Comments: <input className="w-3/4 border-b border-black outline-none" value={teacherComments.comment || currentTermData?.teacherComment?.[increase]?.teacherComment || ''} onChange={e => setTeacherComments({...teacherComments, comment: e.target.value})} /> ملاحظات المعلم</div>
-          <div>Signature: <input className={underlineInput} value={teacherComments.signature || currentTermData?.teacherSign?.[increase]?.teacherSign || ''} onChange={e => setTeacherComments({...teacherComments, signature: e.target.value})} /> التوقيع</div>
-          <div className="text-right">Teacher's Name: <input className={underlineInput} value={teacherComments.name || currentTermData?.teacherName?.[increase]?.teacherName || ''} onChange={e => setTeacherComments({...teacherComments, name: e.target.value})} /> اسم المعلم</div>
+          <div className="col-span-2 font-bold text-center">Teacher's Comments: <input className="w-3/4 border-b border-black outline-none" value={teacherComments.comment || currentTermData?.teacherComment?.[increase]?.teacherComment || ''} onChange={e => setTeacherComments({...teacherComments, comment: e.target.value})} /> ملاحظات المعلم</div>
+          <div className="font-bold text-center">Signature: <input className={underlineInput} value={teacherComments.signature || currentTermData?.teacherSign?.[increase]?.teacherSign || ''} onChange={e => setTeacherComments({...teacherComments, signature: e.target.value})} /> التوقيع</div>
+          <div className="font-bold text-center">Teacher's Name: <input className={underlineInput} value={teacherComments.name || currentTermData?.teacherName?.[increase]?.teacherName || ''} onChange={e => setTeacherComments({...teacherComments, name: e.target.value})} /> اسم المعلم</div>
         </div>
         <SubmitButton section="teacher" label="Submit Teacher Report" onClick={() => submitToBackend('teacher')} />
       </section>
@@ -408,7 +408,7 @@ const Edit = () => {
           </tbody>
         </table>
         
-        <div className="mb-4 font-bold">
+        <div className="mb-4 font-bold text-center">
           Qur'an HOD's Comment: <input className="w-3/4 border-b border-black outline-none font-normal" value={mgmtData.hodComment || currentTermData?.hodComment?.[increase]?.hodComment || ''} onChange={e => setMgmtData({...mgmtData, hodComment: e.target.value})} /> ملاحظات رئيس القسم
         </div>
         <SubmitButton section="mgmt" label="Submit Management Report" onClick={() => submitToBackend('mgmt')} />
@@ -421,8 +421,8 @@ const Edit = () => {
           I, <input className={underlineInput} value={parentData.name || currentTermData?.parentName?.[increase]?.parentName || ''} onChange={e => setParentData({...parentData, name: e.target.value})} /> the Parent/Guardian of the above named pupil/ward hereby certified that, I listened, observed and supervised my child's/ward's progress for this week in comparison with the school report and Allah is my witness.
         </p>
         <div className="space-y-4 mb-4">
-          <div className="font-bold">Parent/Guardian's Comment: <input className="w-2/3 border-b border-black outline-none font-normal" value={parentData.comment || currentTermData?.parentComment?.[increase]?.parentComment || ''} onChange={e => setParentData({...parentData, comment: e.target.value})} /></div>
-          <div className="font-bold">Sign/Date: <input className={underlineInput} type="date" value={parentData.date || currentTermData?.parentDate?.[increase]?.parentDate || ''} onChange={e => setParentData({...parentData, date: e.target.value})} /></div>
+          <div className="font-bold text-center">Parent/Guardian's Comment: <input className="w-2/3 border-b border-black outline-none font-normal" value={parentData.comment || currentTermData?.parentComment?.[increase]?.parentComment || ''} onChange={e => setParentData({...parentData, comment: e.target.value})} /></div>
+          <div className="font-bold text-center">Sign/Date: <input className={underlineInput} type="date" value={parentData.date || currentTermData?.parentDate?.[increase]?.parentDate || ''} onChange={e => setParentData({...parentData, date: e.target.value})} /></div>
         </div>
         <SubmitButton section="parent" label="Submit Parent Report" onClick={() => submitToBackend('parent')} />
       </section>
