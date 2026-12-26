@@ -492,7 +492,7 @@ const WeeklyReportView = () => {
         <h2 className="text-xl font-bold text-center text-blue-900 mb-4 uppercase">
           Parent/Guardian's Weekly Report
         </h2>
-        <p className="mb-4 leading-relaxed text-[12px] italic text-gray-800">
+        <p className="mb-4 leading-relaxed text-[12px] italic text-gray-800 font-bold text-center">
           I,{' '}
           <input
             className={underlineInput}
