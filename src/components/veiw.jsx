@@ -13,7 +13,7 @@ const WeeklyReportView = () => {
 
   // --- SELECTOR STATES ---
   const [selectedYear, setSelectedYear] = useState('2026');
-  const [selectedTerm, setSelectedTerm] = useState('thirdTerm');
+  const [selectedTerm, setSelectedTerm] = useState('firstTerm');
 
   // --- FORM STATES ---
   const [teacherData, setTeacherData] = useState(
@@ -116,6 +116,10 @@ const WeeklyReportView = () => {
     currentTermData?.sat?.length || 0,
     currentTermData?.sun?.length || 0,
     currentTermData?.mon?.length || 0,
+    currentTermData?.tue?.length || 0,
+    currentTermData?.wed?.length || 0,
+    currentTermData?.thu?.length || 0,
+    currentTermData?.fri?.length || 0,
     currentTermData?.teacherComment?.length || 0,
     1
   );

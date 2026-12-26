@@ -201,7 +201,7 @@ const WeeklyReport = () => {
         <SubmitButton section="teacher" label="Submit Teacher Report" onClick={() => submitToBackend('teacher', 'teacher-report', { teacherData, teacherComments })} />
       </section>
 
-      {/* --- MANAGEMENT SECTION --- */}
+      --- MANAGEMENT SECTION ---
       <section className="mb-10 border-b-2 border-gray-300 pb-8">
         <h2 className="text-xl font-bold text-center text-blue-900 mb-4 uppercase">Management Weekly Report</h2>
         <table className="w-full border-collapse border border-black text-center mb-4">
