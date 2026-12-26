@@ -305,7 +305,7 @@ const WeeklyReportView = () => {
             Week{' '}
             <input
               className={underlineInput}
-              value={teacherComments.week || getItemValue(currentTermData?.weeks, increase, 'weeks')}
+              value={increase + 1}
               onChange={(e) => setTeacherComments({ ...teacherComments, week: e.target.value })}
             />{' '}
             الأسبوع
@@ -313,7 +313,6 @@ const WeeklyReportView = () => {
           <div className="cursor-pointer hover:text-blue-600 pr-12" onClick={back}>
             <FaArrowAltCircleLeft size={18} />
           </div>
-             <div  style={{ paddingLeft:"-20px"}}>{increase}</div>
 
           <div className="cursor-pointer hover:text-blue-600 pr-12" onClick={move}>
             <FaArrowAltCircleRight size={18} />
@@ -322,7 +321,7 @@ const WeeklyReportView = () => {
             Term{' '}
             <input
               className={underlineInput}
-              value={teacherComments.term || getItemValue(currentTermData?.terms, increase, 'terms')}
+              value={teacherComments.term || selectedTerm}
               onChange={(e) => setTeacherComments({ ...teacherComments, term: e.target.value })}
             />{' '}
             الفترة

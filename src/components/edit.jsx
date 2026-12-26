@@ -315,11 +315,10 @@ const Edit = () => {
         <h1 className="text-2xl font-bold text-center text-blue-900 mb-4 tracking-tighter">TEACHER'S WEEKLY REPORT ({activeYear} - {activeTerm.toUpperCase()})</h1>
         
         <div className="flex justify-between mb-4 font-bold text-[12px]">
-          <div className="font-bold text-center">Week <input className={underlineInput} value={teacherComments.week || currentTermData?.weeks?.[increase]?.weeks || ''} onChange={e => setTeacherComments({...teacherComments, week: e.target.value})} /> الأسبوع</div>
+          <div className="font-bold text-center">Week <input className={underlineInput} value={increase + 1} /> الأسبوع</div>
           <div style={{ paddingRight:"50px"}} className="cursor-pointer" onClick={()=>back()}><FaArrowAltCircleLeft/></div>
-            <div  style={{ paddingLeft:"-20px"}}>{increase}</div>
           <div style={{ paddingRight:"50px"}} className="cursor-pointer" onClick={()=>move()}><FaArrowAltCircleRight/></div>
-          <div className="font-bold text-center">Term <input className={underlineInput} value={teacherComments.term || currentTermData?.terms?.[increase]?.terms || ''} onChange={e => setTeacherComments({...teacherComments, term: e.target.value})} /> الفترة</div>
+          <div className="font-bold text-center">Term <input className={underlineInput} value={teacherComments.term || selectedTerm} /> الفترة</div>
         </div>
 
         <table className="w-full border-collapse border border-black mb-4">
