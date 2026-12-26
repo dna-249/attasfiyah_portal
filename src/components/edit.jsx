@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 
 const Edit = () => {
   const days = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-  const func = (id) => (id === 'Thursday' ? id.slice(0, 4).toLocaleLowerCase() : id.slice(0, 3).toLocaleLowerCase());
+  const func = (id) => (id.slice(0, 3).toLocaleLowerCase());
   const lower = days.map((items) => func(items));
 
   const [response, setResponse] = useState(null);
@@ -142,7 +142,7 @@ const Edit = () => {
   };
 
   const managementFunc = () => {
-    const daysList = ['sat', 'sun', 'mon', 'tue', 'wed', 'thur', 'fri'];
+    const daysList = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
     const weekLogs = daysList.map(d => currentTermData?.[d]?.[increase]).filter(log => log && typeof log === 'object');
     
     const newHifzLogs = weekLogs.filter(log => log.hifz || log.chapter || log.fromV);
